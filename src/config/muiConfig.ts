@@ -1,50 +1,94 @@
-import { createTheme, ThemeOptions } from '@mui/material';
+import { createTheme } from '@mui/material';
+import { mezcla } from './accent';
 
-const sharedThemeOptions: ThemeOptions = {
-  typography: {
-    button: {
-      textTransform: 'none'
-    }
-  },
-  zIndex: { snackbar: 100000 }
+// Paleta "yami" de pat0top (kitty/walker/waybar): oscuro cálido, bordes de 1px, sin redondeo.
+export const yami = {
+  base: '#161313',
+  surface: '#1d1a1a',
+  line: '#3a3534',
+  text: '#d8d2d0',
+  bright: '#ede7e3',
+  muted: '#89807f',
+  dim: '#625958',
+  urgent: '#ff5a4c',
+  green: '#81b473',
+  yellow: '#d0a04c'
 };
-export const lightTheme = createTheme({
-  ...sharedThemeOptions,
-  palette: {
-    background: {
-      default: '#F5F5FA',
-      hover: '#FAFAFD',
-      lightSecondary: '#EBF5FF',
-      darkSecondary: '#5581b5'
-    }
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        contained: { color: '#ffffff', backgroundColor: '#1976d2' }
-      }
-    }
-  }
-});
 
-export const darkTheme = createTheme({
-  ...sharedThemeOptions,
-  palette: {
-    mode: 'dark',
-    background: {
-      default: '#1C1F20',
-      paper: '#181a1b',
-      hover: '#1a1c1d',
-      lightSecondary: '#1E2021',
-      darkSecondary: '#3C5F8A'
+export const fontFamily =
+  '"GeistMono Nerd Font Propo", "Geist Mono", "Terminess Nerd Font Mono", monospace';
+
+export function yamiTheme(accent: string) {
+  const soft = mezcla(yami.base, accent, 0.3);
+  return createTheme({
+    shape: { borderRadius: 0 },
+    shadows: Array(25).fill('none') as any,
+    typography: {
+      fontFamily,
+      fontSize: 13,
+      button: { textTransform: 'none', fontWeight: 700 }
     },
-    text: { primary: '#ffffff' }
-  },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        contained: { color: '#ffffff', backgroundColor: '#145ea8' }
+    zIndex: { snackbar: 100000 },
+    palette: {
+      mode: 'dark',
+      primary: { main: accent, contrastText: yami.base },
+      secondary: { main: yami.muted, contrastText: yami.base },
+      error: { main: yami.urgent },
+      success: { main: yami.green },
+      warning: { main: yami.yellow },
+      divider: yami.line,
+      background: {
+        default: yami.base,
+        paper: yami.surface,
+        hover: soft,
+        lightSecondary: yami.surface,
+        darkSecondary: yami.surface
+      },
+      text: { primary: yami.text, secondary: yami.muted, disabled: yami.dim },
+      action: { hover: soft, selected: soft }
+    },
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          ':root': { '--accent': accent, '--accent-soft': soft },
+          '::selection': { background: soft, color: yami.bright }
+        }
+      },
+      MuiPaper: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: {
+          root: { backgroundImage: 'none', border: `1px solid ${yami.line}` }
+        }
+      },
+      MuiAppBar: { styleOverrides: { root: { border: 'none' } } },
+      MuiButton: {
+        defaultProps: { disableElevation: true },
+        styleOverrides: {
+          outlined: {
+            borderColor: yami.line,
+            color: yami.text,
+            '&:hover': { borderColor: accent, background: 'transparent' }
+          }
+        }
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            background: yami.base,
+            '& .MuiOutlinedInput-notchedOutline': { borderColor: yami.line },
+            '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: accent }
+          }
+        }
+      },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: {
+            background: yami.surface,
+            border: `1px solid ${yami.line}`,
+            color: yami.text
+          }
+        }
       }
     }
-  }
-});
+  });
+}

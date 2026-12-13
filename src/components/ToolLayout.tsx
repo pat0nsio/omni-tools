@@ -73,7 +73,7 @@ export default function ToolLayout({
           path={fullPath}
         />
         {children}
-        <Separator backgroundColor="#5581b5" margin="50px" />
+        <Separator backgroundColor="#3a3534" margin="50px" />
         <AllTools
           title={t('translation:toolLayout.allToolsTitle', '', {
             type: capitalizeFirstLetter(

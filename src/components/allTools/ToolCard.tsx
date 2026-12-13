@@ -28,7 +28,7 @@ export default function ToolCard({
         borderRadius: 2,
         bgcolor: 'background.darkSecondary',
         borderColor: 'background.darkSecondary',
-        color: '#fff',
+        color: 'text.primary',
         boxShadow:
           theme.palette.mode === 'dark'
             ? null
@@ -47,7 +47,7 @@ export default function ToolCard({
           sx={{
             paddingBottom: 1,
             borderBottomWidth: 1,
-            borderColor: '#ffffff70'
+            borderColor: 'divider'
           }}
         >
           <Stack direction={'row'} spacing={2} alignItems={'center'}>
@@ -56,11 +56,11 @@ export default function ToolCard({
               {title}
             </Typography>
           </Stack>
-          <Link href={link} underline="none" sx={{ color: '#fff' }}>
+          <Link href={link} underline="none" sx={{ color: 'primary.main' }}>
             <ChevronRightIcon />
           </Link>
         </Box>
-        <Typography variant="body2" mt={2} color="#fff">
+        <Typography variant="body2" mt={2} color="text.secondary">
           {description}
         </Typography>
       </CardContent>

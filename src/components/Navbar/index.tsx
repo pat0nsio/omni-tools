@@ -5,8 +5,6 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { Link, useNavigate } from 'react-router-dom';
-import logo from 'assets/logo.png';
-import logoWhite from 'assets/logo-white.png';
 import {
   Drawer,
   List,
@@ -17,18 +15,13 @@ import {
   Select,
   MenuItem,
   FormControl,
-  Typography
+  Typography,
+  Box
 } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import { Icon } from '@iconify/react';
-import { Mode } from 'components/App';
 import { useTranslation } from 'react-i18next';
 
-interface NavbarProps {
-  mode: Mode;
-  onChangeMode: () => void;
-}
 const languages = [
   { code: 'en', label: 'English' },
   { code: 'de', label: 'Deutsch' },
@@ -43,10 +36,7 @@ const languages = [
   { code: 'zh', label: '中文' }
 ];
 
-const Navbar: React.FC<NavbarProps> = ({
-  mode,
-  onChangeMode: onChangeMode
-}) => {
+const Navbar: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const theme = useTheme();
@@ -98,58 +88,7 @@ const Navbar: React.FC<NavbarProps> = ({
     </FormControl>
   );
 
-  const buttons: ReactNode[] = [
-    languageSelector,
-    <Icon
-      key={mode}
-      onClick={onChangeMode}
-      style={{ cursor: 'pointer' }}
-      fontSize={30}
-      icon={
-        mode === 'dark'
-          ? 'ic:round-dark-mode'
-          : mode === 'light'
-            ? 'ic:round-light-mode'
-            : 'ic:round-contrast'
-      }
-    />,
-    <Icon
-      key="discord"
-      onClick={() => window.open('https://discord.gg/SDbbn3hT4b', '_blank')}
-      style={{ cursor: 'pointer' }}
-      fontSize={30}
-      icon={'ic:baseline-discord'}
-    />,
-    <iframe
-      key="github-star"
-      src="https://ghbtns.com/github-btn.html?user=iib0011&repo=omni-tools&type=star&count=true&size=large"
-      frameBorder="0"
-      scrolling="0"
-      width="150"
-      height="30"
-      title="GitHub"
-    ></iframe>,
-    <Button
-      key="translate"
-      onClick={() => {
-        window.open(
-          'https://www.locize.app/register?invitation=YOIH0Dyz3KHh3uQFCGYe9v1QOUoq8W5ySgmlwjX9cSypeJmt8F40brDtVbXb71fK',
-          '_blank'
-        );
-      }}
-      sx={{ borderRadius: '100px' }}
-      variant={'contained'}
-      startIcon={
-        <Icon
-          style={{ cursor: 'pointer' }}
-          fontSize={25}
-          icon={'ix:language-filled'}
-        />
-      }
-    >
-      {t('navbar.helpTranslate')}
-    </Button>
-  ];
+  const buttons: ReactNode[] = [languageSelector];
   const drawerList = (
     <List>
       {navItems.map((navItem) => (
@@ -184,11 +123,18 @@ const Navbar: React.FC<NavbarProps> = ({
         }}
       >
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Link to="/">
-            <img
-              src={theme.palette.mode === 'light' ? logo : logoWhite}
-              width={isMobile ? '120px' : '200px'}
-            />
+          <Link to="/" style={{ textDecoration: 'none' }}>
+            <Typography
+              component="span"
+              sx={{ fontWeight: 700, fontSize: isMobile ? 18 : 22 }}
+            >
+              <Box component="span" sx={{ color: 'primary.main' }}>
+                ■
+              </Box>{' '}
+              <Box component="span" sx={{ color: 'text.primary' }}>
+                tools
+              </Box>
+            </Typography>
           </Link>
           <Typography
             component="span"
@@ -201,7 +147,7 @@ const Navbar: React.FC<NavbarProps> = ({
           >
             v{__APP_VERSION__} (
             <a
-              href={`https://github.com/iib0011/omni-tools/tree/${__COMMIT_HASH__}`}
+              href={`https://github.com/pat0nsio/omni-tools/tree/${__COMMIT_HASH__}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'inherit' }}
@@ -241,8 +187,7 @@ const Navbar: React.FC<NavbarProps> = ({
                 sx={{
                   '&:hover': {
                     color: theme.palette.primary.main,
-                    transition: 'color 0.3s ease',
-                    backgroundColor: 'white'
+                    transition: 'color 0.3s ease'
                   }
                 }}
               >

@@ -1,11 +1,22 @@
+/* Estilo yami de pat0top: esquinas rectas, sin sombras, monoespaciada. --accent lo pone el tema MUI. */
+* {
+  font-family: 'GeistMono Nerd Font Propo', 'Geist Mono', 'Terminess Nerd Font Mono', monospace !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 a {
-  color: #1c76ce;
+  color: var(--accent);
 }
 
 a:hover {
-  color: #030362;
+  color: #ede7e3;
 }
 
-* {
-  font-family: Quicksand,sans-serif!important;
+body {
+  background: #161313;
 }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #3a3534; }
+::-webkit-scrollbar-track { background: transparent; }

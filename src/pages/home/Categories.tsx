@@ -75,7 +75,7 @@ const SingleCategory = function ({
                   style={{
                     fontSize: 20,
                     fontWeight: 700,
-                    color: theme.palette.mode === 'dark' ? 'white' : 'black'
+                    color: theme.palette.text.primary
                   }}
                   to={'/categories/' + category.type}
                 >
